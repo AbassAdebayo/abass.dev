@@ -1,29 +1,33 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abass A. Adebayo | Backend Software Engineer (.NET)</title>
+    <title>Abass A. Adebayo | AI Automation Specialist &amp; Software Engineer (C# | ASP.NET Core | TypeScript | Google App Script)</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        /* Button style */
+        /* Button styles */
         .project-links {
             margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .project-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 18px;
+            padding: 9px 16px;
             background: linear-gradient(135deg, #2563eb, #4f46e5);
             color: #fff;
             text-decoration: none;
             border-radius: 8px;
+            font-size: 0.85rem;
             font-weight: 600;
             transition: all 0.3s ease;
         }
@@ -33,8 +37,19 @@
             box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
         }
 
+        .project-btn-secondary {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #e2e8f0;
+        }
+
+        .project-btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.25);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+        }
+
         .project-btn i {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         :root {
@@ -46,7 +61,7 @@
             --darker: #020617;
             --light: #f8fafc;
             --text: #334155;
-            --text-light: #64748b;
+            --text-light: #94a3b8;
             --gradient: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #f59e0b 100%);
             --gradient-subtle: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
         }
@@ -97,7 +112,7 @@
         }
 
         nav.scrolled {
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             backdrop-filter: blur(20px);
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
         }
@@ -114,7 +129,7 @@
 
         .nav-links {
             display: flex;
-            gap: 2.5rem;
+            gap: 2.2rem;
             list-style: none;
         }
 
@@ -163,7 +178,7 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
-            padding: 0 5%;
+            padding: 6rem 5% 4rem;
         }
 
         .hero-bg {
@@ -193,7 +208,7 @@
         .hero-content {
             text-align: center;
             z-index: 2;
-            max-width: 900px;
+            max-width: 920px;
         }
 
         .hero-badge {
@@ -205,18 +220,19 @@
             background: rgba(99, 102, 241, 0.1);
             border: 1px solid rgba(99, 102, 241, 0.3);
             font-size: 0.85rem;
-            color: var(--primary);
+            color: #a5b4fc;
             margin-bottom: 2rem;
             animation: fadeInUp 1s ease;
         }
 
         .hero-badge i {
             color: #10b981;
+            font-size: 0.6rem;
         }
 
         .hero h1 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-size: clamp(2.5rem, 5vw, 4.4rem);
             font-weight: 700;
             line-height: 1.1;
             margin-bottom: 1.5rem;
@@ -231,19 +247,25 @@
         }
 
         .hero-subtitle {
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            color: var(--text-light);
-            margin-bottom: 1rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #cbd5e1;
+            margin-bottom: 1.2rem;
+            min-height: 1.8rem;
             animation: fadeInUp 1s ease 0.4s both;
         }
 
         .hero-desc {
             font-size: 1rem;
             color: var(--text-light);
-            max-width: 600px;
+            max-width: 680px;
             margin: 0 auto 2.5rem;
-            line-height: 1.7;
+            line-height: 1.75;
             animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-desc strong {
+            color: var(--light);
+            font-weight: 600;
         }
 
         .hero-buttons {
@@ -287,7 +309,7 @@
 
         .btn-outline:hover {
             border-color: var(--primary);
-            color: var(--primary);
+            color: #a5b4fc;
             transform: translateY(-3px);
         }
 
@@ -323,18 +345,16 @@
         /* Floating elements */
         .floating-icon {
             position: absolute;
-            opacity: 0.1;
+            opacity: 0.08;
             font-size: 2rem;
             animation: float 6s ease-in-out infinite;
+            pointer-events: none;
         }
 
         @keyframes float {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: translateY(0) rotate(0deg);
             }
-
             50% {
                 transform: translateY(-20px) rotate(5deg);
             }
@@ -345,7 +365,6 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -379,8 +398,9 @@
 
         .section-header p {
             color: var(--text-light);
-            max-width: 500px;
+            max-width: 560px;
             margin: 0 auto;
+            line-height: 1.6;
         }
 
         /* About Section */
@@ -390,7 +410,7 @@
 
         .about-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1.2fr;
             gap: 4rem;
             align-items: center;
             max-width: 1200px;
@@ -426,7 +446,6 @@
             from {
                 transform: rotate(0deg);
             }
-
             to {
                 transform: rotate(360deg);
             }
@@ -440,7 +459,7 @@
         .about-card h3 {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.5rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
         }
 
         .about-card .info-row {
@@ -449,11 +468,24 @@
             gap: 1rem;
             margin-bottom: 1rem;
             font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        .about-card .info-row a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+            word-break: break-all;
+        }
+
+        .about-card .info-row a:hover {
+            color: #38bdf8;
         }
 
         .about-card .info-row i {
             color: var(--primary);
             width: 20px;
+            flex-shrink: 0;
         }
 
         .about-text p {
@@ -461,6 +493,11 @@
             line-height: 1.8;
             margin-bottom: 1.5rem;
             font-size: 1rem;
+        }
+
+        .about-text strong {
+            color: var(--light);
+            font-weight: 600;
         }
 
         .about-tags {
@@ -473,7 +510,7 @@
             padding: 0.5rem 1rem;
             border-radius: 50px;
             background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.25);
             font-size: 0.85rem;
             color: var(--light);
             transition: all 0.3s ease;
@@ -571,7 +608,7 @@
         }
 
         .timeline {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             position: relative;
         }
@@ -606,7 +643,8 @@
             border: 1px solid rgba(99, 102, 241, 0.2);
             border-radius: 16px;
             padding: 1.8rem;
-            max-width: 380px;
+            max-width: 410px;
+            width: 100%;
             position: relative;
             transition: all 0.3s ease;
         }
@@ -639,41 +677,47 @@
 
         .timeline-date {
             font-size: 0.8rem;
-            color: var(--primary);
+            color: #38bdf8;
             font-weight: 600;
             margin-bottom: 0.5rem;
         }
 
         .timeline-content h3 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             margin-bottom: 0.3rem;
         }
 
         .timeline-content .company {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            font-weight: 500;
+            margin-bottom: 0.35rem;
         }
 
         .timeline-content .location {
             font-size: 0.8rem;
             color: var(--text-light);
-            opacity: 0.7;
+            opacity: 0.85;
         }
 
         .timeline-content ul {
             list-style: none;
-            margin-top: 0.8rem;
+            margin-top: 0.9rem;
         }
 
         .timeline-content li {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-light);
-            padding: 0.3rem 0;
+            padding: 0.32rem 0;
+            line-height: 1.5;
             display: flex;
             align-items: flex-start;
             gap: 0.5rem;
+        }
+
+        .timeline-content li strong {
+            color: var(--light);
         }
 
         .timeline-content li::before {
@@ -690,7 +734,7 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
             gap: 2rem;
             max-width: 1200px;
             margin: 0 auto;
@@ -701,55 +745,58 @@
             border: 1px solid rgba(99, 102, 241, 0.15);
             border-radius: 20px;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
             transition: all 0.4s ease;
             position: relative;
         }
 
         .project-card:hover {
             transform: translateY(-8px);
-            border-color: rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.35);
             box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15);
         }
 
         .project-header {
-            padding: 2rem 2rem 1rem;
+            padding: 2rem 2rem 0.75rem;
             position: relative;
         }
 
         .project-icon {
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 16px;
             background: var(--gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             margin-bottom: 1.2rem;
         }
 
         .project-card h3 {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.2rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
         }
 
         .project-tag {
             display: inline-block;
-            padding: 0.3rem 0.8rem;
+            padding: 0.3rem 0.85rem;
             border-radius: 50px;
-            background: rgba(99, 102, 241, 0.1);
+            background: rgba(99, 102, 241, 0.12);
             font-size: 0.75rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
+            color: #a5b4fc;
+            margin-bottom: 0.5rem;
         }
 
         .project-card p {
             color: var(--text-light);
             font-size: 0.9rem;
-            line-height: 1.6;
+            line-height: 1.65;
             padding: 0 2rem;
             margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .project-features {
@@ -758,12 +805,12 @@
 
         .project-features span {
             display: inline-block;
-            padding: 0.3rem 0.8rem;
+            padding: 0.3rem 0.75rem;
             border-radius: 50px;
             background: rgba(255, 255, 255, 0.05);
-            font-size: 0.75rem;
-            color: var(--text-light);
-            margin: 0.2rem;
+            font-size: 0.74rem;
+            color: #cbd5e1;
+            margin: 0.2rem 0.15rem;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -774,9 +821,9 @@
 
         .certs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.5rem;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
@@ -796,7 +843,7 @@
         }
 
         .cert-card i {
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             color: var(--accent);
             margin-bottom: 1rem;
         }
@@ -815,11 +862,12 @@
         .cert-year {
             display: inline-block;
             margin-top: 0.8rem;
-            padding: 0.2rem 0.8rem;
+            padding: 0.25rem 0.85rem;
             border-radius: 50px;
             background: var(--gradient);
             font-size: 0.75rem;
             font-weight: 600;
+            color: #fff;
         }
 
         /* Awards */
@@ -827,7 +875,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
         }
 
@@ -921,7 +969,8 @@
         .pub-meta {
             display: flex;
             justify-content: center;
-            gap: 2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
             margin-top: 1.5rem;
             font-size: 0.85rem;
             color: var(--text-light);
@@ -940,7 +989,7 @@
         }
 
         .contact-card {
-            max-width: 600px;
+            max-width: 660px;
             margin: 0 auto;
             background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
             border: 1px solid rgba(99, 102, 241, 0.2);
@@ -957,12 +1006,13 @@
         .contact-card p {
             color: var(--text-light);
             margin-bottom: 2rem;
+            line-height: 1.65;
         }
 
         .contact-links {
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
+            gap: 1rem;
             flex-wrap: wrap;
             margin-bottom: 2rem;
         }
@@ -971,7 +1021,7 @@
             display: flex;
             align-items: center;
             gap: 0.7rem;
-            padding: 1rem 1.5rem;
+            padding: 0.9rem 1.4rem;
             background: rgba(15, 23, 42, 0.8);
             border: 1px solid rgba(99, 102, 241, 0.2);
             border-radius: 12px;
@@ -993,7 +1043,7 @@
         }
 
         .contact-cta {
-            margin-top: 2rem;
+            margin-top: 1.5rem;
         }
 
         /* Footer */
@@ -1054,6 +1104,10 @@
                 padding-right: 0;
             }
 
+            .timeline-content {
+                max-width: 100%;
+            }
+
             .timeline-item:nth-child(odd) .timeline-dot,
             .timeline-item:nth-child(even) .timeline-dot {
                 left: 12px;
@@ -1067,7 +1121,7 @@
                 top: 100%;
                 left: 0;
                 right: 0;
-                background: rgba(15, 23, 42, 0.95);
+                background: rgba(15, 23, 42, 0.96);
                 flex-direction: column;
                 padding: 2rem;
                 gap: 1.5rem;
@@ -1119,12 +1173,9 @@
         }
 
         @keyframes blink {
-
-            0%,
-            100% {
+            0%, 100% {
                 opacity: 1;
             }
-
             50% {
                 opacity: 0;
             }
@@ -1145,7 +1196,7 @@
             <li><a href="#certifications">Credentials</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
             <i class="fas fa-bars"></i>
         </button>
     </nav>
@@ -1158,22 +1209,22 @@
         <div class="hero-content">
             <div class="hero-badge">
                 <i class="fas fa-circle"></i>
-                Available for Opportunities
+                Open to On-site, Hybrid &amp; Remote Opportunities
             </div>
             <h1>
-                Building <span class="highlight">Scalable Systems</span><br>
-                That Power the Future
+                Building <span class="highlight">AI-Powered Automation</span><br>
+                &amp; Scalable Systems
             </h1>
-           <p class="hero-subtitle">
-                .NET Backend Engineer | API & Distributed Systems | Software Architecture | AI & Automation
+            <p class="hero-subtitle">
+                AI Automation Specialist | C# / ASP.NET Core | LLM Workflows, APIs &amp; Intelligent Assistants
             </p>
 
             <p class="hero-desc">
-                AI-oriented Backend Software Engineer specializing in <strong>C#</strong>, <strong>ASP.NET Core</strong>,
-                scalable APIs, and distributed systems. I build reliable, maintainable backend solutions using
-                modern engineering practices, while leveraging <strong>AI and automation</strong> to accelerate
-                development, improve efficiency, and deliver better software. Open to remote, hybrid, and
-                international opportunities.
+                AI Automation Specialist with <strong>4+ years</strong> building production systems primarily in
+                <strong>C#</strong> and <strong>ASP.NET Core</strong>, alongside solid capability in
+                <strong>Python</strong>, <strong>JavaScript/TypeScript</strong>, and modern web stacks. I design and
+                deploy <strong>LLM integrations</strong> (OpenAI, Anthropic Claude), <strong>Semantic Kernel</strong>,
+                prompt-driven agents, intelligent assistants, and API-connected workflows that reduce manual work.
             </p>
 
             <div class="hero-buttons">
@@ -1193,7 +1244,7 @@
                 </div>
                 <div class="stat">
                     <div class="stat-value">60+</div>
-                    <div class="stat-label">Trainees Mentored</div>
+                    <div class="stat-label">Engineers Trained</div>
                 </div>
                 <div class="stat">
                     <div class="stat-value">75%</div>
@@ -1201,20 +1252,16 @@
                 </div>
                 <div class="stat">
                     <div class="stat-value">6+</div>
-                    <div class="stat-label">Featured Projects</div>
+                    <div class="stat-label">Live Systems &amp; Projects</div>
                 </div>
             </div>
         </div>
 
-        <div class="floating-icon" style="top: 15%; left: 10%; animation-delay: 0s;"><i class="fab fa-microsoft"></i>
-        </div>
+        <div class="floating-icon" style="top: 15%; left: 10%; animation-delay: 0s;"><i class="fas fa-robot"></i></div>
         <div class="floating-icon" style="top: 25%; right: 15%; animation-delay: 1s;"><i class="fas fa-code"></i></div>
-        <div class="floating-icon" style="bottom: 20%; left: 15%; animation-delay: 2s;"><i class="fas fa-database"></i>
-        </div>
-        <div class="floating-icon" style="bottom: 30%; right: 10%; animation-delay: 3s;"><i class="fas fa-cloud"></i>
-        </div>
-        <div class="floating-icon" style="top: 60%; left: 5%; animation-delay: 1.5s;"><i class="fas fa-shield-alt"></i>
-        </div>
+        <div class="floating-icon" style="bottom: 20%; left: 15%; animation-delay: 2s;"><i class="fas fa-database"></i></div>
+        <div class="floating-icon" style="bottom: 30%; right: 10%; animation-delay: 3s;"><i class="fas fa-cloud"></i></div>
+        <div class="floating-icon" style="top: 60%; left: 5%; animation-delay: 1.5s;"><i class="fas fa-shield-alt"></i></div>
         <div class="floating-icon" style="top: 40%; right: 8%; animation-delay: 2.5s;"><i class="fas fa-cogs"></i></div>
     </section>
 
@@ -1222,7 +1269,7 @@
     <section class="about" id="about">
         <div class="section-header animate-on-scroll">
             <h2>About <span class="highlight">Me</span></h2>
-            <p>Engineer, educator, and problem solver dedicated to building reliable, production-grade systems</p>
+            <p>AI Automation Specialist, backend engineer, and educator focused on reliable, production-grade workflows</p>
         </div>
         <div class="about-grid">
             <div class="about-visual animate-on-scroll">
@@ -1231,61 +1278,60 @@
                         <h3>Abass A. Adebayo</h3>
                         <div class="info-row">
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>Nigeria | Open to Remote, Hybrid & Relocation Opportunities</span>
+                            <span>Nigeria | Open to On-site, Hybrid &amp; Remote</span>
                         </div>
                         <div class="info-row">
                             <i class="fas fa-envelope"></i>
-                            <span>greatmoh007@gmail.com</span>
+                            <a href="mailto:greatmoh007@gmail.com">greatmoh007@gmail.com</a>
                         </div>
                         <div class="info-row">
                             <i class="fas fa-phone"></i>
-                            <span>+234 911 769 0426</span>
+                            <a href="tel:+2349117690426">+234 911 769 0426</a>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-globe"></i>
+                            <a href="https://dev-abass.netlify.app" target="_blank">dev-abass.netlify.app</a>
                         </div>
                         <div class="info-row">
                             <i class="fab fa-linkedin"></i>
-                            <span>linkedin.com/in/abass-adebayo-qaa-62862123a</span>
+                            <a href="https://linkedin.com/in/abass-adebayo-qaa-62862123a" target="_blank">linkedin.com/in/abass-adebayo-qaa-62862123a</a>
                         </div>
                         <div class="info-row">
                             <i class="fab fa-github"></i>
-                            <span>github.com/abassadebayo</span>
+                            <a href="https://github.com/abassadebayo" target="_blank">github.com/abassadebayo</a>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="about-text animate-on-scroll">
-               <p>
-                    Backend Software Engineer specializing in <strong>.NET / C#</strong>, scalable API development,
-                    and reliable software architecture. I take ownership of the <strong>design and implementation</strong>
-                    of backend systems, from architectural decisions to integration and performance optimization,
-                    with a strong focus on security, maintainability, and reliability. I apply practices such as
-                    <strong>Clean Architecture</strong>, <strong>RESTful APIs</strong>, and cloud-ready deployment
-                    patterns, while carefully scrutinizing solutions, code, and technical decisions to ensure they
-                    meet the required engineering standards. I also combine software engineering with
-                    <strong>AI and automation</strong> to reduce repetitive work, accelerate delivery, and improve
-                    operational efficiency—without compromising code quality, security, responsible technology use,
-                    or sound engineering judgment.
+                <p>
+                    I am an <strong>AI Automation Specialist</strong> with 4+ years of experience building production
+                    systems primarily in <strong>C# and ASP.NET Core</strong>, complemented by solid capability in
+                    <strong>Python</strong>, <strong>JavaScript/TypeScript</strong>, and modern web stacks. I design and
+                    deploy AI-powered automation including <strong>LLM integrations</strong> (OpenAI, Anthropic Claude),
+                    <strong>Semantic Kernel</strong>, prompt-driven agents, intelligent assistants, and API-connected
+                    workflows that eliminate repetitive manual work.
                 </p>
 
-
                 <p>
-                    My work spans financial transaction processes, HR systems, Construction (including 3D modelling),
-                    EdTech, Healthcare, and enterprise applications. As an AI practitioner, I integrate AI into real
-                    engineering workflows using OpenAI, Anthropic Claude, and Semantic Kernel to automate repetitive tasks,
-                    accelerate development, and improve delivery speed — always guided by ethical standards, data
-                    responsibility, and maintainable design. I have mentored <strong>60+ trainees</strong> in backend
-                    engineering, with curriculum and project work supporting an approximate <strong>75% internship
-                    placement rate</strong>, focused on systems that are reliable, observable, and production-ready.
+                    I translate business requirements into reliable automation, integrate third-party services, test and
+                    optimize production paths, and document configurations for ongoing support. My portfolio spans
+                    marketplaces and installable <strong>PWAs / Android APKs / iOS apps</strong>, semantic AI search,
+                    developer assistants, admissions automation, event attendance platforms, and payment/registration
+                    systems. As a part-time instructor at <strong>Masroor International Technical College</strong>, I
+                    have trained and mentored <strong>60+ engineers</strong>, with curriculum and project work supporting
+                    an approximate <strong>75% internship placement rate</strong>.
                 </p>
 
                 <div class="about-tags">
-                    <span class="tag">C# / .NET</span>
-                    <span class="tag">ASP.NET Core</span>
-                    <span class="tag">REST APIs</span>
-                    <span class="tag">Clean Architecture</span>
-                    <span class="tag">JWT / RBAC</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">RabbitMQ</span>
                     <span class="tag">AI Automation</span>
+                    <span class="tag">C# / ASP.NET Core</span>
+                    <span class="tag">OpenAI / Claude</span>
+                    <span class="tag">Semantic Kernel</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">React / PWA</span>
+                    <span class="tag">Google Apps Script</span>
+                    <span class="tag">JWT / RBAC</span>
                 </div>
             </div>
         </div>
@@ -1294,80 +1340,78 @@
     <!-- Skills Section -->
     <section class="skills" id="skills">
         <div class="section-header animate-on-scroll">
-            <h2>Technical <span class="highlight">Expertise</span></h2>
-            <p>A practical toolkit focused on modern .NET backend and distributed systems development</p>
+            <h2>Technical <span class="highlight">Skills</span></h2>
+            <p>A production-focused toolkit spanning AI automation, .NET backend APIs, modern clients, and DevOps</p>
         </div>
         <div class="skills-grid">
             <div class="skill-card animate-on-scroll">
-                <div class="skill-card-icon"><i class="fas fa-code"></i></div>
-                <h3>Languages & Core</h3>
+                <div class="skill-card-icon"><i class="fas fa-robot"></i></div>
+                <h3>AI &amp; Automation</h3>
                 <ul>
-                    <li>C# / .NET</li>
-                    <li>TypeScript</li>
-                    <li>HTML / CSS</li>
-                    <li>ASP.NET Core (Web API, MVC)</li>
-                    <li>RESTful API Development</li>
-                    <li>SignalR Real-time</li>
+                    <li>OpenAI API</li>
+                    <li>Anthropic Claude</li>
+                    <li>Semantic Kernel</li>
+                    <li>Prompt Engineering</li>
+                    <li>AI Agents &amp; Assistants</li>
+                    <li>Workflow Automation</li>
                 </ul>
             </div>
             <div class="skill-card animate-on-scroll">
-                <div class="skill-card-icon"><i class="fas fa-sitemap"></i></div>
-                <h3>Architecture</h3>
+                <div class="skill-card-icon"><i class="fas fa-code"></i></div>
+                <h3>Languages</h3>
                 <ul>
-                    <li>Microservices</li>
-                    <li>Clean Architecture</li>
-                    <li>SOLID Principles</li>
-                    <li>Event-Driven Design</li>
-                    <li>Domain-Driven Design</li>
-                    <li>RabbitMQ</li>
+                    <li>C#</li>
+                    <li>Python</li>
+                    <li>JavaScript</li>
+                    <li>TypeScript</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                </ul>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-card-icon"><i class="fas fa-server"></i></div>
+                <h3>Backend &amp; APIs</h3>
+                <ul>
+                    <li>ASP.NET Core</li>
+                    <li>ASP.NET Web API</li>
+                    <li>Entity Framework Core</li>
+                    <li>REST APIs</li>
+                    <li>JWT Authentication</li>
+                    <li>Role-Based Access Control (RBAC)</li>
+                </ul>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <div class="skill-card-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Frontend &amp; Clients</h3>
+                <ul>
+                    <li>React</li>
+                    <li>Progressive Web Apps (PWA)</li>
+                    <li>Android APK Experiences</li>
+                    <li>iOS Installable Experiences</li>
+                    <li>Google Apps Script</li>
+                    <li>Responsive Web UI</li>
                 </ul>
             </div>
             <div class="skill-card animate-on-scroll">
                 <div class="skill-card-icon"><i class="fas fa-database"></i></div>
-                <h3>Databases & Storage</h3>
+                <h3>Data</h3>
                 <ul>
                     <li>SQL Server</li>
                     <li>PostgreSQL</li>
                     <li>MySQL</li>
-                    <li>Redis</li>
                     <li>MongoDB</li>
-                    <li>Entity Framework Core</li>
-                </ul>
-            </div>
-            <div class="skill-card animate-on-scroll">
-                <div class="skill-card-icon"><i class="fas fa-shield-alt"></i></div>
-                <h3>Security & Testing</h3>
-                <ul>
-                    <li>JWT Authentication</li>
-                    <li>Role-Based Access Control</li>
-                    <li>OWASP Top 10 Awareness</li>
-                    <li>Intrusion Detection Concepts</li>
-                    <li>xUnit / NUnit</li>
-                    <li>Moq</li>
+                    <li>Redis</li>
                 </ul>
             </div>
             <div class="skill-card animate-on-scroll">
                 <div class="skill-card-icon"><i class="fas fa-cloud"></i></div>
-                <h3>DevOps & Cloud</h3>
+                <h3>DevOps &amp; Tools</h3>
                 <ul>
-                    <li>Docker</li>
-                    <li>Azure DevOps</li>
-                    <li>Google Cloud Platform (GCP)</li>
-                    <li>CI/CD Pipelines</li>
-                    <li>Prometheus</li>
-                    <li>Grafana</li>
-                </ul>
-            </div>
-            <div class="skill-card animate-on-scroll">
-                <div class="skill-card-icon"><i class="fas fa-robot"></i></div>
-                <h3>AI & Tools</h3>
-                <ul>
-                    <li>OpenAI SDK / API</li>
-                    <li>Anthropic Claude</li>
-                    <li>Semantic Kernel</li>
-                    <li>AI Workflow Automation</li>
-                    <li>Ethical AI Practice</li>
-                    <li>Git / GitHub</li>
+                    <li>Docker &amp; CI/CD</li>
+                    <li>Linux &amp; Git</li>
+                    <li>Azure &amp; GCP</li>
+                    <li>Serilog Structured Logging</li>
+                    <li>xUnit &amp; NUnit</li>
                 </ul>
             </div>
         </div>
@@ -1376,64 +1420,67 @@
     <!-- Experience Section -->
     <section class="experience" id="experience">
         <div class="section-header animate-on-scroll">
-            <h2>Professional <span class="highlight">Journey</span></h2>
-            <p>Progressive backend engineering experience across product and education environments</p>
+            <h2>Professional <span class="highlight">Experience</span></h2>
+            <p>Progressive backend engineering, AI automation, and technical instruction experience</p>
         </div>
         <div class="timeline">
             <div class="timeline-item animate-on-scroll">
                 <div class="timeline-content">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Jan 2025 – Present</div>
-                    <h3>Backend Engineer</h3>
-                    <div class="company">Zend Technologies</div>
-                    <div class="location"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria (Hybrid / Remote-capable)</div>
-                    <ul>
-                        <li>Design and maintain ASP.NET Core RESTful APIs across business modules using modular architecture and consistent API contracts</li>
-                        <li>Improved reliability by redesigning request validation and exception handling—reducing recurring production integration failures by an estimated 30–40%</li>
-                        <li>Partner with product and operations teams to diagnose production issues and ship durable fixes</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item animate-on-scroll">
-                <div class="timeline-content">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">Sep 2024 – Mar 2026</div>
+                    <div class="timeline-date">September 2024 – Present</div>
                     <h3>Software Engineering Instructor (Part-time)</h3>
                     <div class="company">Masroor International Technical College</div>
                     <div class="location"><i class="fas fa-map-marker-alt"></i> Ogun, Nigeria</div>
                     <ul>
-                        <li>Trained <strong>60+ trainees</strong> in C# / .NET backend development: secure API design, Clean Architecture, JWT/RBAC, and deployment</li>
-                        <li>Designed production-style project exercises; mentoring supported an approximate <strong>75% internship placement rate</strong></li>
-                        <li>Taught practical standards for logging, error handling, and secure API design for production-ready skills</li>
+                        <li>Train and mentor <strong>60+ engineers</strong> in C# / .NET backend development, API design, security (JWT/RBAC), and deployment practices</li>
+                        <li>Curriculum and project work supported approximately <strong>75% internship placement</strong> among trainees completing the programme</li>
+                        <li>Run ticket-style exercises: requirements, implementation, testing, and written explanation of changes mirroring real delivery habits</li>
+                        <li>Coach prompt engineering and responsible use of AI coding tools so trainees ship faster without skipping validation or clarity</li>
                     </ul>
                 </div>
             </div>
             <div class="timeline-item animate-on-scroll">
                 <div class="timeline-content">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Aug 2023 – Apr 2025</div>
-                    <h3>Junior Software Developer</h3>
+                    <div class="timeline-date">January 2025 – December 2026</div>
+                    <h3>Backend Engineer</h3>
+                    <div class="company">Zend Technologies</div>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria (Hybrid)</div>
+                    <ul>
+                        <li>Owned production ASP.NET Core APIs and backend workflows used by internal and external consumers; extended existing systems without breaking contracts</li>
+                        <li>Redesigned request validation and exception handling across critical integration paths—estimated <strong>30–40% reduction</strong> in recurring production integration failures</li>
+                        <li>Diagnosed live incidents with product and operations, shipped durable fixes, and documented behaviour so support and future changes stayed consistent</li>
+                        <li>Monitored reliability of deployed services and improved error surfaces so failures were visible, reproducible, and faster to resolve</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">August 2023 – April 2025</div>
+                    <h3>Software Developer</h3>
                     <div class="company">Octagon Tech Solutions</div>
                     <div class="location"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</div>
                     <ul>
-                        <li>Built and maintained <strong>8+</strong> ASP.NET Core REST API endpoints connecting clients, internal services, and third-party platforms</li>
-                        <li>Optimized relational data access with Entity Framework Core and LINQ for performance and data consistency</li>
-                        <li>Implemented JWT authentication and role-based authorization (RBAC) across multi-module systems</li>
-                        <li>Integrated external payment and communication APIs with structured validation and error recovery</li>
+                        <li>Built and maintained <strong>8+ ASP.NET Core REST API endpoints</strong> integrating clients, internal services, and third-party platforms</li>
+                        <li>Implemented JWT authentication and role-based authorization (RBAC) for secure multi-role access across modules</li>
+                        <li>Integrated payment and communication APIs with input validation and structured error recovery for production reliability</li>
+                        <li>Improved data access with Entity Framework Core and LINQ; supported containerised deployment and production debugging</li>
                     </ul>
                 </div>
             </div>
             <div class="timeline-item animate-on-scroll">
                 <div class="timeline-content">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-date">Feb 2022 – Aug 2023</div>
-                    <h3>Backend Developer - Intern</h3>
+                    <div class="timeline-date">February 2022 – August 2023</div>
+                    <h3>Backend Developer Intern</h3>
                     <div class="company">Sysbeams</div>
                     <div class="location"><i class="fas fa-map-marker-alt"></i> Ogun, Nigeria</div>
                     <ul>
-                        <li>Developed backend modules for payroll processing and event management workflows</li>
-                        <li>Integrated Serilog structured logging, improving production traceability and reducing diagnosis time</li>
-                        <li>Supported deployed applications through diagnosis and hosting assistance</li>
+                        <li>Developed backend modules for payroll and event management used in live operational workflows</li>
+                        <li>Integrated Serilog structured logging to improve production observability and reduce time to diagnose failures</li>
+                        <li>Supported application hosting and day-to-day troubleshooting for systems already in use by business users</li>
+                        <li>Translated operational requirements into maintainable C# / .NET components with clear error handling</li>
                     </ul>
                 </div>
             </div>
@@ -1443,210 +1490,227 @@
     <!-- Projects Section -->
     <section class="projects" id="projects">
         <div class="section-header animate-on-scroll">
-            <h2>Featured <span class="highlight">Projects</span></h2>
-            <p>Selected systems built to solve real operational and business problems</p>
+            <h2>Selected <span class="highlight">Projects</span></h2>
+            <p>Live marketplaces, AI assistants, semantic search, admissions automation, and payment systems</p>
         </div>
         <div class="projects-grid">
+            <!-- Owambe Market -->
             <div class="project-card animate-on-scroll">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-wallet"></i></div>
-                    <h3>FinSmart</h3>
-                    <span class="project-tag">Fintech / Payments</span>
+                    <div class="project-icon"><i class="fas fa-store"></i></div>
+                    <h3>Owambe Market – Verified Vendor Marketplace</h3>
+                    <span class="project-tag">Marketplace / PWA &amp; Mobile Install</span>
                 </div>
-                <p>Wallet and payments infrastructure API with real-time transaction processing,
-                    Paystack integration, and controlled concurrent transaction flows to prevent
-                    balance inconsistencies.</p>
-                <div class="project-features">
-                    <span>Paystack API</span>
-                    <span>Real-time Processing</span>
-                    <span>Concurrency Control</span>
-                    <span>Microservices</span>
-                    <span>Structured Logging</span>
-                </div>
-            </div>
-            <!-- Smart Search Platform -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
-                    <div class="project-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>Smart Search Platform</h3>
-                    <span class="project-tag">EdTech / High-Performance Systems</span>
-                </div>
-
                 <p>
-                    AI-powered semantic search platform for educational content discovery.
-                    Enables users to find relevant learning materials using intelligent search,
-                    optimized indexing, and low-latency retrieval across large datasets.
+                    Engaged as an experienced engineer to strengthen delivery on a live marketplace for verified event
+                    and fashion vendors across Nigeria. Implemented product designs end-to-end—listings, filtered
+                    discovery (category, state, city, price, size, colour), verified-vendor flows, and in-app chat—plus
+                    installable Progressive Web App, Android APK, and iOS install experiences.
                 </p>
-
                 <div class="project-features">
-                    <span>AI Search</span>
-                    <span>Semantic Retrieval</span>
-                    <span>Database Indexing</span>
-                    <span>Low Latency</span>
-                    <span>Scalable Architecture</span>
-                </div>
-
-                <div class="project-links">
-                    <a href="https://mitc-smart-search-ai.vercel.app/" target="_blank" class="project-btn">
-                        <i class="fas fa-external-link-alt"></i> View App
-                    </a>
+                    <span>C# / ASP.NET Core</span>
+                    <span>React / TypeScript</span>
+                    <span>PWA</span>
+                    <span>Android APK</span>
+                    <span>iOS Install</span>
+                    <span>Vendor Chat</span>
+                    <div class="project-links">
+                        <a href="https://owambemarket.com" target="_blank" class="project-btn">
+                            <i class="fas fa-external-link-alt"></i> Live App
+                        </a>
+                        <a href="https://owambemarket.com/install" target="_blank" class="project-btn project-btn-secondary">
+                            <i class="fas fa-download"></i> Install / APK
+                        </a>
+                    </div>
                 </div>
             </div>
 
             <!-- CodeOscar AI -->
             <div class="project-card animate-on-scroll">
                 <div class="project-header">
-                    <div class="project-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3>CodeOscar AI</h3>
-                    <span class="project-tag">AI / Developer Productivity</span>
+                    <div class="project-icon"><i class="fas fa-robot"></i></div>
+                    <h3>CodeOscar AI – Developer Productivity Assistant</h3>
+                    <span class="project-tag">AI / Developer Workflows</span>
                 </div>
-
                 <p>
-                    AI-powered software engineering assistant designed to improve developer
-                    productivity through intelligent code analysis, project assistance, and
-                    automated development workflows. Helps developers write cleaner and more
-                    maintainable software.
+                    Built and deployed an AI assistant that automates repetitive developer tasks using OpenAI and
+                    Anthropic-class LLM APIs. Designed prompt-driven workflows so users receive actionable code analysis
+                    in the browser without leaving their flow, applying clear scope and human-in-the-loop practices.
                 </p>
-
                 <div class="project-features">
-                    <span>AI Assistant</span>
-                    <span>Code Analysis</span>
-                    <span>Developer Tools</span>
-                    <span>Automation</span>
-                    <span>Productivity</span>
-                </div>
-
-                <div class="project-links">
-                    <a href="https://codeoscar-ai.netlify.app/" target="_blank" class="project-btn">
-                        <i class="fas fa-external-link-alt"></i> View App
-                    </a>
+                    <span>C# / ASP.NET Core</span>
+                    <span>OpenAI / Claude APIs</span>
+                    <span>Prompt Engineering</span>
+                    <span>JavaScript</span>
+                    <span>Web UI</span>
+                    <div class="project-links">
+                        <a href="https://codeoscar-ai.netlify.app/" target="_blank" class="project-btn">
+                            <i class="fas fa-external-link-alt"></i> View App
+                        </a>
+                    </div>
                 </div>
             </div>
+
+            <!-- Smart Search Platform -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-search"></i></div>
+                    <h3>Smart Search Platform</h3>
+                    <span class="project-tag">AI / Semantic Retrieval</span>
+                </div>
+                <p>
+                    Delivered semantic search so educational content is discovered by meaning rather than exact
+                    keywords. Optimised retrieval and indexing for responsive results under concurrent search load,
+                    shortening time-to-find for learners and staff versus browsing unstructured resource lists.
+                </p>
+                <div class="project-features">
+                    <span>C# / ASP.NET Core</span>
+                    <span>Semantic Retrieval</span>
+                    <span>JavaScript</span>
+                    <span>Search Indexing</span>
+                    <span>Web Frontend</span>
+                    <div class="project-links">
+                        <a href="https://mitc-smart-search-ai.vercel.app/" target="_blank" class="project-btn">
+                            <i class="fas fa-external-link-alt"></i> View App
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MITC Admissions Portal -->
             <div class="project-card animate-on-scroll">
                 <div class="project-header">
                     <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>eLearn360</h3>
-                    <span class="project-tag">EdTech / LMS</span>
+                    <h3>MITC Admissions Portal – Process Automation</h3>
+                    <span class="project-tag">EdTech / Workflow Automation</span>
                 </div>
-                <p>Scalable Learning Management System with role-based access control, optimized
-                    enrollment workflows, and domain-driven architecture designed for future
-                    service decomposition.</p>
-                <div class="project-features">
-                    <span>RBAC</span>
-                    <span>Clean Architecture</span>
-                    <span>Domain-Driven Design</span>
-                    <span>Concurrent Users</span>
-                    <span>Query Optimization</span>
-                </div>
-            </div>
-            <!-- JARMS - Jalsa Registration Management System -->
-            <div class="project-card animate-on-scroll">
-                <div class="project-header">
-                    <div class="project-icon">
-                        <i class="fas fa-qrcode"></i>
-                    </div>
-                    <h3>JARMS – Jalsa Registration Management System</h3>
-                    <span class="project-tag">Enterprise / NGO Event Platform</span>
-                </div>
-
                 <p>
-                    Comprehensive registration and event management platform for a large non-governmental organization.
-                    Integrates with the existing membership portal for secure member verification, QR code-based
-                    attendance, real-time check-in, and synchronized event management. Includes a dedicated mobile
-                    scanning app for on-site attendee validation.
+                    Automated the end-to-end admissions workflow: email verification, multi-step applications,
+                    payment-proof upload, and status tracking. Connected automated notifications so applicants and staff
+                    receive updates without manual follow-up at every stage.
                 </p>
-
                 <div class="project-features">
-                    <span>Membership Portal Integration</span>
-                    <span>QR Code Check-in</span>
-                    <span>Mobile Scanner App</span>
-                    <span>Real-time Attendance</span>
-                    <span>Secure Authentication</span>
-                </div>
-
-                <div class="project-links">
-                    <a href="https://jalsa.ahmadiyyanigeria.net/signin" target="_blank" class="project-btn">
-                        <i class="fas fa-external-link-alt"></i> View Project
-                    </a>
+                    <span>React</span>
+                    <span>JavaScript</span>
+                    <span>Google Apps Script</span>
+                    <span>Email Verification</span>
+                    <span>Notifications</span>
+                    <div class="project-links">
+                        <a href="https://admissions.mitctechnicalcollege.org" target="_blank" class="project-btn">
+                            <i class="fas fa-external-link-alt"></i> View Portal
+                        </a>
+                    </div>
                 </div>
             </div>
+
+            <!-- JARMS -->
             <div class="project-card animate-on-scroll">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
-                    <h3>CareSync System</h3>
-                    <span class="project-tag">Healthcare / API</span>
+                    <div class="project-icon"><i class="fas fa-qrcode"></i></div>
+                    <h3>JARMS – Registration &amp; Attendance</h3>
+                    <span class="project-tag">Enterprise / Event Automation</span>
                 </div>
-                <p>Healthcare backend API for patient records and appointment workflows with
-                    validated REST endpoints, data consistency controls, and structured error handling
-                    for stable operations under failure conditions.</p>
+                <p>
+                    Meaningful contributor to event registration and attendance automation: membership verification,
+                    QR code check-in, and real-time status. Supported mobile scanning so gate staff validated attendees
+                    quickly during peak arrival while keeping attendance data synchronized for post-event auditability.
+                </p>
                 <div class="project-features">
-                    <span>Healthcare APIs</span>
-                    <span>Data Consistency</span>
-                    <span>Transaction Control</span>
-                    <span>Error Handling</span>
-                    <span>REST Architecture</span>
+                    <span>C# / ASP.NET Core</span>
+                    <span>Web APIs</span>
+                    <span>QR Check-in</span>
+                    <span>Mobile Scanning</span>
+                    <span>Real-time Attendance</span>
+                    <div class="project-links">
+                        <a href="https://jalsa.ahmadiyyanigeria.net" target="_blank" class="project-btn">
+                            <i class="fas fa-external-link-alt"></i> View Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FinSmart -->
+            <div class="project-card animate-on-scroll">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>FinSmart – Wallet &amp; Payments</h3>
+                    <span class="project-tag">Fintech / Transactions</span>
+                </div>
+                <p>
+                    Built transaction-safe wallet and payment APIs in C# / ASP.NET Core with concurrent-update control.
+                    Integrated Paystack with validation and structured error recovery to reduce partial transaction
+                    states, separating payment, logging, and wallet modules for clearer failure boundaries.
+                </p>
+                <div class="project-features">
+                    <span>C# / ASP.NET Core</span>
+                    <span>Paystack</span>
+                    <span>Transactions</span>
+                    <span>Concurrency Control</span>
+                    <span>Modular Services</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Certifications Section -->
+    <!-- Education & Certifications Section -->
     <section class="certifications" id="certifications">
         <div class="section-header animate-on-scroll">
-            <h2>Certifications & <span class="highlight">Credentials</span></h2>
-            <p>Industry-recognized certifications validating technical and professional competence</p>
+            <h2>Education &amp; <span class="highlight">Certifications</span></h2>
+            <p>Academic foundation and industry-recognized credentials in software engineering, cybersecurity, and service management</p>
         </div>
         <div class="certs-grid">
             <div class="cert-card animate-on-scroll">
-                <i class="fas fa-laptop-code"></i>
-                <h3>Computer Science</h3>
+                <i class="fas fa-university"></i>
+                <h3>B.Sc. in Computer Science</h3>
                 <p>University of the People</p>
-                <span class="cert-year">2026 – Present</span>
+                <span class="cert-year">In Progress</span>
             </div>
             <div class="cert-card animate-on-scroll">
                 <i class="fas fa-laptop-code"></i>
                 <h3>Computer Software Engineering</h3>
-                <p>Saylor Academy</p>
+                <p>Saylor Academy (Professional Coursework)</p>
                 <span class="cert-year">2025 – 2026</span>
             </div>
             <div class="cert-card animate-on-scroll">
-                <i class="fas fa-graduation-cap"></i>
-                <h3>National Diploma in Computer Engineering</h3>
-                <p>The Polytechnic Ibadan</p>
-                <span class="cert-year">2016 – 2018</span>
+                <i class="fas fa-code-branch"></i>
+                <h3>Software Engineering</h3>
+                <p>Code Learners Hub, Abeokuta, Ogun State</p>
+                <span class="cert-year">2021 – 2022</span>
             </div>
             <div class="cert-card animate-on-scroll">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Cyber Threat Management</h3>
-                <p>Cisco (Cybersecurity)</p>
-                <span class="cert-year">Certified</span>
+                <i class="fas fa-graduation-cap"></i>
+                <h3>ND in Computer Engineering</h3>
+                <p>The Polytechnic, Ibadan</p>
+                <span class="cert-year">2016 – 2018</span>
             </div>
             <div class="cert-card animate-on-scroll">
                 <i class="fas fa-lock"></i>
                 <h3>Certified in Cybersecurity (CC)</h3>
                 <p>ISC2</p>
+                <span class="cert-year">2024</span>
+            </div>
+            <div class="cert-card animate-on-scroll">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Cyber Threat Management</h3>
+                <p>Cisco</p>
                 <span class="cert-year">Certified</span>
             </div>
             <div class="cert-card animate-on-scroll">
                 <i class="fas fa-cogs"></i>
-                <h3>ISO/IEC 20000 IT Service Management</h3>
-                <p>SkillFront Associate</p>
+                <h3>ISO/IEC 20000 IT Service Management Associate</h3>
+                <p>SkillFront</p>
                 <span class="cert-year">Certified</span>
             </div>
             <div class="cert-card animate-on-scroll">
                 <i class="fas fa-check-double"></i>
                 <h3>NSQ Quality Assurance of Assessment</h3>
-                <p>NBTE – ICT Level 3</p>
+                <p>NBTE (ICT Level 3)</p>
                 <span class="cert-year">Certified</span>
             </div>
         </div>
 
         <div class="section-header animate-on-scroll" style="margin-top: 5rem;">
-            <h2>Awards & <span class="highlight">Recognition</span></h2>
+            <h2>Awards &amp; <span class="highlight">Recognition</span></h2>
             <p>Recognized for contributions to cybersecurity competence and technical education standards</p>
         </div>
         <div class="awards-grid">
@@ -1695,8 +1759,8 @@
     <section class="contact" id="contact">
         <div class="contact-card animate-on-scroll">
             <h2>Let's Build Something <span class="highlight">Great</span></h2>
-            <p>Open to full-time, contract, and remote opportunities with startups and established companies.
-                Ready to contribute strong backend engineering skills to your next product or platform.</p>
+            <p>Open to on-site, hybrid, and remote opportunities. Ready to design reliable C# / ASP.NET Core systems
+                and AI-powered workflows for your next product or platform.</p>
             <div class="contact-links">
                 <a href="mailto:greatmoh007@gmail.com" class="contact-link">
                     <i class="fas fa-envelope"></i>
@@ -1727,16 +1791,14 @@
     <!-- Footer -->
     <footer>
         <div class="social-links">
-            <a href="https://github.com/abassadebayo" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://linkedin.com/in/abass-adebayo-qaa-62862123a" target="_blank"><i
-                    class="fab fa-linkedin-in"></i></a>
-            <a href="mailto:greatmoh007@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://github.com/abassadebayo" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/abass-adebayo-qaa-62862123a" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:greatmoh007@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
-        <p>Built with passion by Abass A. Adebayo. Ready to build the future, one API at a time.</p>
+        <p>Built by Abass A. Adebayo — AI Automation Specialist &amp; Backend Engineer.</p>
     </footer>
 
     <script>
-        // Navbar scroll effect
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
@@ -1746,14 +1808,12 @@
             }
         });
 
-        // Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
         mobileMenuBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
 
-        // Close mobile menu on link click
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
@@ -1794,7 +1854,7 @@
 
         // Dynamic typing effect for hero subtitle
         const subtitle = document.querySelector('.hero-subtitle');
-        const text = subtitle.textContent;
+        const text = subtitle.textContent.trim();
         subtitle.textContent = '';
         subtitle.classList.add('typing-cursor');
         let i = 0;
@@ -1802,12 +1862,12 @@
             if (i < text.length) {
                 subtitle.textContent += text.charAt(i);
                 i++;
-                setTimeout(typeWriter, 50);
+                setTimeout(typeWriter, 40);
             } else {
                 subtitle.classList.remove('typing-cursor');
             }
         }
-        setTimeout(typeWriter, 1000);
+        setTimeout(typeWriter, 800);
     </script>
 </body>
 
